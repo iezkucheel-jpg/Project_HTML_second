@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="id" translate="no">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="google" content="notranslate" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#fce7f3" />
+  <title>MeowChat ID ↔ 中文 · Nusantara × Shanghai</title>
+  <script src="https://cdn.jsdelivr.net/npm/pinyin-pro@3.19.6/dist/index.js"></script>
+  <style>
+    :root {
+      --glass-bg: rgba(255, 255, 255, 0.48);
+      --glass-bg-strong: rgba(255, 255, 255, 0.74);
+      --glass-border: rgba(255, 255, 255, 0.88);
+      --glass-shadow: 0 18px 36px rgba(45, 38, 75, 0.09), inset 0 1.5px 1px rgba(255, 255, 255, 0.95);
+      --text-main: #1f1d2b;
+      --text-muted: #5e5a72;
+      --pink: #f4689c;
+      --purple: #8468ea;
+      --spring: cubic-bezier(0.28, 1.48, 0.48, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Rounded", "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      min-height: 100vh;
+      color: var(--text-main);
+      padding: 16px 14px 44px;
+      /* Latar gradasi pastel cerah & lembut seperti referensi, ringan di HP */
+      background:
+        radial-gradient(circle at 12% 8%, rgba(255, 175, 210, 0.55) 0%, transparent 45%),
+        radial-gradient(circle at 88% 22%, rgba(180, 198, 255, 0.52) 0%, transparent 48%),
+        radial-gradient(circle at 50% 88%, rgba(178, 242, 224, 0.58) 0%, transparent 55%),
+        linear-gradient(165deg, #fde2f0 0%, #e5e7ff 44%, #d6f7ec 82%, #e8f6ff 100%);
+      background-attachment: fixed;
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    /* Top Bar: Hiasan Lampion Tiongkok & Tombol Riwayat */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .cn-ornament {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, rgba(255, 246, 248, 0.82), rgba(255, 236, 220, 0.78));
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1.5px solid var(--glass-border);
+      padding: 5px 13px 5px 9px;
+      border-radius: 99px;
+      box-shadow: 0 6px 16px rgba(190, 62, 92, 0.08), inset 0 1px 1px #fff;
+      cursor: pointer;
+      transition: transform 0.38s var(--spring);
+      user-select: none;
+    }
+    .cn-ornament:active { transform: scale(0.92); }
+    .cn-ornament span {
+      font-size: 12px;
+      font-weight: 800;
+      color: #b83256;
+      letter-spacing: 0.2px;
+    }
+
+    .squish-btn {
+      background: var(--glass-bg-strong);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1.5px solid var(--glass-border);
+      color: var(--text-main);
+      padding: 7px 13px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 14px rgba(45, 38, 75, 0.06), inset 0 1px 1px #fff;
+      transition: transform 0.38s var(--spring);
+      user-select: none;
+    }
+    .squish-btn:active { transform: scale(0.9); }
+
+    /* Hero Section + Kucing Putih-Krem Bermata Biru yang Berkedip */
+    .hero-section {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding: 0 4px;
+    }
+    .hero-text h1 {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.6px;
+      background: linear-gradient(135deg, #271f54, #c8377c);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 5px;
+    }
+    .hero-text p {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      line-height: 1.48;
+    }
+
+    .cat-mascot-wrap {
+      width: 96px;
+      height: 96px;
+      flex-shrink: 0;
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.45s var(--spring);
+      filter: drop-shadow(0 10px 16px rgba(110, 72, 105, 0.20));
+      user-select: none;
+    }
+    .cat-mascot-wrap:active { transform: scale(0.88, 0.94) rotate(-4deg); }
+
+    .cat-bubble {
+      position: absolute;
+      top: -10px;
+      right: 2px;
+      background: #fff;
+      border: 1.5px solid #ffd1e3;
+      color: #c8377c;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 99px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      opacity: 0;
+      transform: translateY(6px) scale(0.8);
+      transition: all 0.35s var(--spring);
+      pointer-events: none;
+      white-space: nowrap;
+      z-index: 5;
+    }
+    .cat-bubble.show { opacity: 1; transform: translateY(0) scale(1); }
+
+    @keyframes earWiggleLeft {
+      0%, 90%, 100% { transform: rotate(0deg); }
+      94% { transform: rotate(-6deg); }
+      97% { transform: rotate(2deg); }
+    }
+    @keyframes earWiggleRight {
+      0%, 85%, 100% { transform: rotate(0deg); }
+      89% { transform: rotate(6deg); }
+      93% { transform: rotate(-2deg); }
+    }
+    @keyframes eyeBlink {
+      0%, 93%, 98%, 100% { transform: scaleY(1); }
+      95.5% { transform: scaleY(0.08); }
+    }
+    .cat-ear-l { transform-origin: 35px 38px; animation: earWiggleLeft 6s infinite; }
+    .cat-ear-r { transform-origin: 85px 38px; animation: earWiggleRight 7.5s infinite; }
+    .cat-eyes { transform-origin: 60px 60px; animation: eyeBlink 4.5s infinite; }
+
+    /* Pilihan 4 Gaya Bicara (Grid 2x2 Pas Layar HP, Tidak Terpotong) */
+    .style-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+      margin-bottom: 12px;
+    }
+
+    .pill {
+      background: rgba(255, 255, 255, 0.56);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1.5px solid var(--glass-border);
+      color: var(--text-main);
+      padding: 10px 10px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 750;
+      cursor: pointer;
+      text-align: center;
+      box-shadow: 0 6px 14px rgba(45, 38, 75, 0.05), inset 0 1px 1px #fff;
+      transition: transform 0.38s var(--spring), background 0.25s ease, box-shadow 0.25s ease;
+      user-select: none;
+    }
+    .pill small {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .pill:active { transform: scale(0.92); }
+    .pill.active {
+      background: linear-gradient(135deg, #f4689c, #8468ea);
+      color: #ffffff;
+      border-color: #ffffff;
+      box-shadow: 0 10px 20px rgba(212, 84, 154, 0.28);
+      transform: translateY(-1.5px);
+    }
+    .pill.active small { color: rgba(255, 255, 255, 0.92); }
+
+    .style-desc-bar {
+      background: rgba(255, 255, 255, 0.58);
+      border: 1.5px solid var(--glass-border);
+      border-radius: 16px;
+      padding: 9px 13px;
+      font-size: 12px;
+      line-height: 1.48;
+      color: #4c4663;
+      margin-bottom: 14px;
+      box-shadow: inset 0 1px 0 #fff;
+    }
+
+    /* Frosted Glass Cards (Seperti Referensi) */
+    .liquid-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(24px) saturate(165%);
+      -webkit-backdrop-filter: blur(24px) saturate(165%);
+      border: 1.5px solid var(--glass-border);
+      border-radius: 28px;
+      box-shadow: var(--glass-shadow);
+      padding: 16px;
+      margin-bottom: 16px;
+      transition: transform 0.42s var(--spring), box-shadow 0.3s ease;
+    }
+
+    .jelly-tap { animation: jellyCard 0.45s var(--spring); }
+    @keyframes jellyCard {
+      0% { transform: scale(1); }
+      35% { transform: scale(0.98, 1.015); }
+      68% { transform: scale(1.008, 0.994); }
+      100% { transform: scale(1); }
+    }
+
+    .dir-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .dir-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 750;
+      color: #be185d;
+      background: rgba(255, 255, 255, 0.78);
+      padding: 5px 11px;
+      border-radius: 99px;
+      border: 1px solid #fff;
+    }
+    .action-group {
+      display: flex;
+      gap: 6px;
+    }
+    .mini-btn {
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid #fff;
+      border-radius: 99px;
+      padding: 5px 11px;
+      font-size: 11.5px;
+      font-weight: 650;
+      color: var(--text-main);
+      cursor: pointer;
+      box-shadow: 0 3px 8px rgba(45, 38, 75, 0.05);
+      transition: transform 0.32s var(--spring);
+      user-select: none;
+    }
+    .mini-btn:active { transform: scale(0.89); }
+
+    textarea {
+      width: 100%;
+      min-height: 110px;
+      background: rgba(255, 255, 255, 0.68);
+      border: 1.5px solid #ffffff;
+      border-radius: 20px;
+      padding: 14px;
+      font-size: 15px;
+      line-height: 1.55;
+      color: var(--text-main);
+      resize: vertical;
+      outline: none;
+      box-shadow: inset 0 2px 6px rgba(45, 38, 75, 0.04);
+      transition: border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+    }
+    textarea:focus {
+      background: rgba(255, 255, 255, 0.88);
+      border-color: #f4689c;
+      box-shadow: 0 0 0 3.5px rgba(244, 104, 156, 0.16);
+    }
+    textarea::placeholder { color: #8c87a0; }
+
+    .quick-row {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding: 10px 1px 2px;
+      scrollbar-width: none;
+    }
+    .quick-row::-webkit-scrollbar { display: none; }
+    .quick-row button {
+      white-space: nowrap;
+      background: rgba(255, 255, 255, 0.75);
+      border: 1px solid #fff;
+      border-radius: 99px;
+      padding: 5px 11px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #5b5278;
+      cursor: pointer;
+      transition: transform 0.3s var(--spring);
+    }
+    .quick-row button:active { transform: scale(0.9); }
+
+    .status-line {
+      font-size: 12px;
+      font-weight: 600;
+      color: #c26d18;
+      margin-top: 8px;
+      min-height: 18px;
+      line-height: 1.4;
+    }
+
+    /* Output Card dengan Cakar Kucing Mengintip di Atas */
+    .output-card {
+      position: relative;
+      overflow: visible;
+      margin-top: 22px;
+    }
+    .peeking-paws {
+      position: absolute;
+      top: -11px;
+      right: 26px;
+      display: flex;
+      gap: 14px;
+      pointer-events: none;
+    }
+    .paw {
+      width: 22px;
+      height: 16px;
+      background: linear-gradient(180deg, #ffffff 0%, #eae6f2 100%);
+      border-radius: 12px 12px 6px 6px;
+      border: 1.2px solid #ffffff;
+      box-shadow: 0 4px 8px rgba(45, 38, 75, 0.08);
+      position: relative;
+    }
+    .paw::after {
+      content: "";
+      position: absolute;
+      bottom: 3px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 10px;
+      height: 5px;
+      border-radius: 99px;
+      background: #fda4af;
+    }
+
+    .section-tag {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      color: #6b6680;
+    }
+
+    .main-result {
+      font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-size: 22.5px;
+      font-weight: 700;
+      color: #171522;
+      margin: 8px 0 8px;
+      line-height: 1.5;
+      word-break: break-word;
+    }
+
+    /* Kartu Kosakata Interaktif (Ketuk kata untuk dengar cara baca) */
+    .word-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .chip {
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid #fff;
+      border-radius: 12px;
+      padding: 4px 9px;
+      font-size: 11px;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(45, 38, 75, 0.04);
+      transition: transform 0.28s var(--spring);
+    }
+    .chip:active { transform: scale(0.9); }
+    .chip b { color: #1f1d2b; font-size: 13px; margin-right: 4px; }
+    .chip span { color: #7557d6; font-weight: 700; }
+
+    .glass-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.95), transparent);
+      margin: 13px 0;
+    }
+
+    .pinyin-val {
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.7;
+      letter-spacing: 0.25px;
+      color: #6c50d4;
+      margin-top: 5px;
+      word-break: break-word;
+    }
+
+    .back-val {
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1.55;
+      color: #3a364d;
+      margin-top: 5px;
+    }
+
+    .note-box {
+      background: rgba(255, 255, 255, 0.62);
+      border-radius: 18px;
+      padding: 11px 13px;
+      margin-top: 7px;
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: #49445e;
+      border: 1.2px solid #ffffff;
+    }
+
+    .compare-box { display: none; margin-top: 12px; }
+    .compare-box.show { display: grid; gap: 8px; }
+    .compare-item {
+      background: rgba(255, 255, 255, 0.76);
+      border: 1.2px solid #fff;
+      border-radius: 16px;
+      padding: 10px 12px;
+      cursor: pointer;
+      transition: transform 0.3s var(--spring);
+    }
+    .compare-item:active { transform: scale(0.97); }
+    .compare-item b { font-size: 10.5px; color: #c8377c; }
+    .compare-item p { font-size: 15px; font-weight: 700; margin: 4px 0 2px; color: #1f1d2b; }
+    .compare-item small { font-size: 10.5px; color: var(--text-muted); }
+
+    /* Drawer Riwayat */
+    .drawer { display: none; }
+    .drawer.open { display: block; }
+    .history-list { display: grid; gap: 7px; margin-top: 8px; }
+    .history-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid #fff;
+      border-radius: 14px;
+      padding: 8px 11px;
+      font-size: 12px;
+    }
+    .history-item button {
+      background: #fff;
+      border: 1px solid #f5d0e3;
+      border-radius: 99px;
+      padding: 4px 9px;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #c8377c;
+      cursor: pointer;
+    }
+
+    /* Hiasan Khas Indonesia (Batik Kawung & Sulur Nusantara) di Bagian Bawah */
+    .id-ornament-wrap {
+      background: rgba(255, 255, 255, 0.48);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1.5px solid var(--glass-border);
+      border-radius: 24px;
+      padding: 13px 14px 11px;
+      text-align: center;
+      box-shadow: 0 10px 24px rgba(45, 38, 75, 0.06), inset 0 1px 0 #fff;
+    }
+    .id-ornament-svg {
+      width: 100%;
+      max-width: 320px;
+      height: 36px;
+      margin: 0 auto 5px;
+      display: block;
+    }
+    .footer-text {
+      font-size: 11px;
+      line-height: 1.55;
+      color: #5e5a72;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Top Bar: Hiasan Khas Tiongkok + Tombol Riwayat -->
+    <div class="top-bar">
+      <div class="cn-ornament" id="cnBadge" title="Nuansa Shanghai · Tiongkok">
+        <svg width="24" height="24" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <line x1="18" y1="2" x2="18" y2="6" stroke="#d97706" stroke-width="2" stroke-linecap="round"/>
+          <rect x="13" y="5.5" width="10" height="2.5" rx="1.2" fill="#f59e0b"/>
+          <ellipse cx="18" cy="17" rx="10.5" ry="9.5" fill="url(#lanternGrad)"/>
+          <ellipse cx="18" cy="17" rx="6" ry="9.2" stroke="#fcd34d" stroke-width="1" stroke-opacity="0.8"/>
+          <line x1="18" y1="7.5" x2="18" y2="26.5" stroke="#fcd34d" stroke-width="1" stroke-opacity="0.8"/>
+          <rect x="13.5" y="26" width="9" height="2.2" rx="1" fill="#f59e0b"/>
+          <line x1="16" y1="28.5" x2="15" y2="33.5" stroke="#f59e0b" stroke-width="1.4" stroke-linecap="round"/>
+          <line x1="18" y1="28.5" x2="18" y2="34.5" stroke="#ef4444" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="20" y1="28.5" x2="21" y2="33.5" stroke="#f59e0b" stroke-width="1.4" stroke-linecap="round"/>
+          <defs>
+            <radialGradient id="lanternGrad" cx="40%" cy="35%" r="65%">
+              <stop offset="0%" stop-color="#ff6b81"/>
+              <stop offset="70%" stop-color="#e11d48"/>
+              <stop offset="100%" stop-color="#9f1239"/>
+            </radialGradient>
+          </defs>
+        </svg>
+        <span id="cnBadgeText">上海风情 · Santai</span>
+      </div>
+
+      <button class="squish-btn" id="historyBtn">🕘 Riwayat</button>
+    </div>
+
+    <!-- Drawer Riwayat Obrolan -->
+    <section id="historyPanel" class="drawer liquid-card">
+      <div class="dir-bar" style="margin-bottom:4px;">
+        <span class="section-tag">Riwayat Obrolan</span>
+        <button class="mini-btn" id="clearHistory">Hapus Semua</button>
+      </div>
+      <div id="historyList" class="history-list">
+        <small style="color:var(--text-muted);">Belum ada obrolan yang tersimpan.</small>
+      </div>
+    </section>
+
+    <!-- Hero Header + Kucing Putih-Krem Bermata Biru yang Berkedip -->
+    <div class="hero-section">
+      <div class="hero-text">
+        <h1>MeowChat ID ↔ 中文</h1>
+        <p>Ketik santai pakai bahasamu atau tempel balasan dari teman Shanghai-mu. Otomatis terdeteksi dua arah!</p>
+      </div>
+
+      <div class="cat-mascot-wrap" id="cat" title="Klik kucingnya! Meow~">
+        <span class="cat-bubble" id="catBubble">Meow~ 🐾</span>
+        <svg viewBox="0 0 120 120" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="headFur" cx="50%" cy="42%" r="55%">
+              <stop offset="0%" stop-color="#ffffff"/>
+              <stop offset="65%" stop-color="#f3efe9"/>
+              <stop offset="100%" stop-color="#d6cec2"/>
+            </radialGradient>
+            <radialGradient id="tabbyPatch" cx="50%" cy="30%" r="60%">
+              <stop offset="0%" stop-color="#c8b6a6"/>
+              <stop offset="100%" stop-color="#9c8978" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="earInner" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#fda4af"/>
+              <stop offset="100%" stop-color="#fecdd3"/>
+            </linearGradient>
+            <radialGradient id="eyeIris" cx="50%" cy="45%" r="50%">
+              <stop offset="0%" stop-color="#38bdf8"/>
+              <stop offset="60%" stop-color="#0284c7"/>
+              <stop offset="100%" stop-color="#1e3a8a"/>
+            </radialGradient>
+            <radialGradient id="noseGrad" cx="40%" cy="30%" r="60%">
+              <stop offset="0%" stop-color="#fda4af"/>
+              <stop offset="100%" stop-color="#e11d48"/>
+            </radialGradient>
+          </defs>
+
+          <ellipse cx="60" cy="104" rx="34" ry="15" fill="url(#headFur)"/>
+          <g class="cat-ear-l">
+            <path d="M22 48 C16 24, 24 12, 46 28 Z" fill="#cfc5b8" stroke="#bfb3a4" stroke-width="1"/>
+            <path d="M25 44 C21 27, 27 19, 42 30 Z" fill="url(#earInner)"/>
+          </g>
+          <g class="cat-ear-r">
+            <path d="M98 48 C104 24, 96 12, 74 28 Z" fill="#cfc5b8" stroke="#bfb3a4" stroke-width="1"/>
+            <path d="M95 44 C99 27, 93 19, 78 30 Z" fill="url(#earInner)"/>
+          </g>
+          <ellipse cx="60" cy="64" rx="42" ry="36" fill="url(#headFur)"/>
+          <ellipse cx="60" cy="38" rx="24" ry="12" fill="url(#tabbyPatch)" opacity="0.55"/>
+          <path d="M54 34 Q60 40 66 34" fill="none" stroke="#a69585" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+          <path d="M56 39 Q60 44 64 39" fill="none" stroke="#a69585" stroke-width="1.8" stroke-linecap="round" opacity="0.5"/>
+          <ellipse cx="52" cy="75" rx="11" ry="8" fill="#ffffff" opacity="0.9"/>
+          <ellipse cx="68" cy="75" rx="11" ry="8" fill="#ffffff" opacity="0.9"/>
+          <ellipse cx="33" cy="70" rx="7" ry="4" fill="#fb7185" opacity="0.28"/>
+          <ellipse cx="87" cy="70" rx="7" ry="4" fill="#fb7185" opacity="0.28"/>
+          <g class="cat-eyes">
+            <circle cx="43" cy="60" r="9.5" fill="#1e293b"/>
+            <circle cx="43" cy="60" r="8.2" fill="url(#eyeIris)"/>
+            <circle cx="43" cy="60" r="4.8" fill="#0f172a"/>
+            <circle cx="40" cy="56.5" r="2.6" fill="#ffffff"/>
+            <circle cx="46" cy="63" r="1.2" fill="#ffffff" opacity="0.85"/>
+            <circle cx="77" cy="60" r="9.5" fill="#1e293b"/>
+            <circle cx="77" cy="60" r="8.2" fill="url(#eyeIris)"/>
+            <circle cx="77" cy="60" r="4.8" fill="#0f172a"/>
+            <circle cx="74" cy="56.5" r="2.6" fill="#ffffff"/>
+            <circle cx="80" cy="63" r="1.2" fill="#ffffff" opacity="0.85"/>
+          </g>
+          <path d="M56 69.5 Q60 68 64 69.5 Q62 73.5 60 74 Q58 73.5 56 69.5 Z" fill="url(#noseGrad)"/>
+          <ellipse cx="59" cy="70" rx="1.8" ry="0.8" fill="#ffffff" opacity="0.75"/>
+          <path d="M60 74 L60 77 M52 77 Q56 81 60 77 Q64 81 68 77" fill="none" stroke="#6b5e54" stroke-width="1.8" stroke-linecap="round"/>
+          <g stroke="#b8aea2" stroke-width="1.1" stroke-linecap="round" opacity="0.85">
+            <path d="M36 72 Q20 69 10 71"/>
+            <path d="M36 76 Q20 76 11 79"/>
+            <path d="M84 72 Q100 69 110 71"/>
+            <path d="M84 76 Q100 76 109 79"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Pilihan 4 Gaya Bicara (Grid 2x2 Pas di HP) -->
+    <div class="style-grid">
+      <button class="pill active" data-style="Santai">
+        🧋 Santai
+        <small>Kasual anak Shanghai</small>
+      </button>
+      <button class="pill" data-style="Hangat">
+        ☀️ Hangat
+        <small>Ramah, lembut & akrab</small>
+      </button>
+      <button class="pill" data-style="Bercanda">
+        😹 Bercanda
+        <small>Ceria & playful</small>
+      </button>
+      <button class="pill" data-style="Sopan">
+        🌿 Sopan
+        <small>Halus & menghargai</small>
+      </button>
+    </div>
+
+    <div id="styleDesc" class="style-desc-bar">
+      🧋 Gaya ngobrol sehari-hari yang ringkas dan akrab, pas banget buat chat teman sebaya.
+    </div>
+
+    <!-- Kotak Input Kaca -->
+    <section id="inputCard" class="liquid-card">
+      <div class="dir-bar">
+        <span id="dirBadge" class="dir-badge">🇮🇩 Indonesia → 🇨🇳 Mandarin</span>
+        <div class="action-group">
+          <button class="mini-btn" id="pasteBtn">📋 Tempel</button>
+          <button class="mini-btn" id="clearBtn">Hapus</button>
+        </div>
+      </div>
+
+      <textarea id="input" placeholder="Ketik pesan santai di sini... atau tempel balasan Mandarin dari temanmu."></textarea>
+
+      <div class="quick-row">
+        <button data-text="Kamu sudah makan belum?">Sudah makan?</button>
+        <button data-text="Eh, kamu lagi sibuk nggak?">Lagi sibuk?</button>
+        <button data-text="Aku kangen ngobrol sama kamu.">Aku kangen</button>
+        <button data-text="Makasih banyak udah bantuin aku!">Makasih banyak</button>
+      </div>
+
+      <div id="status" class="status-line">Pilih gaya bicara dan ketik pesanmu di atas.</div>
+    </section>
+
+    <!-- Kotak Hasil Kaca dengan Cakar Kucing Mengintip -->
+    <section id="outputCard" class="liquid-card output-card">
+      <div class="peeking-paws">
+        <div class="paw"></div>
+        <div class="paw"></div>
+      </div>
+
+      <div class="dir-bar">
+        <span id="outLabel" class="section-tag">HASIL MANDARIN · SANTAI</span>
+        <div class="action-group">
+          <button class="mini-btn" id="speakBtn" title="Dengar cara baca">🔊 Dengar</button>
+          <button class="mini-btn" id="swapBtn" title="Pindahkan ke atas">🔄 Tukar</button>
+          <button class="squish-btn" id="copyBtn" style="padding:5px 12px;">Salin</button>
+        </div>
+      </div>
+
+      <div id="output" class="main-result">—</div>
+      <div id="wordChips" class="word-chips"></div>
+
+      <div class="glass-divider"></div>
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <span class="section-tag">PINYIN (CARA BACA)</span>
+        <button class="mini-btn" id="copyPyBtn" style="font-size:10.5px; padding:3px 9px;">Salin Pinyin</button>
+      </div>
+      <div id="pinyin" class="pinyin-val">—</div>
+
+      <div class="glass-divider"></div>
+      <span id="backLabel" class="section-tag">TEKS ASLI / ARTI BALIK</span>
+      <div id="back" class="back-val">—</div>
+
+      <div class="glass-divider"></div>
+      <span class="section-tag">🐾 NUANSA GAYA PILIHANMU</span>
+      <div id="note" class="note-box">Pilihan kata dan nuansa obrolan akan dijelaskan di sini begitu kamu mengetik.</div>
+
+      <button class="squish-btn" id="compareBtn" style="width:100%; margin-top:12px; padding:10px;">✨ Bandingkan keempat gaya</button>
+      <div id="compareBox" class="compare-box"></div>
+    </section>
+
+    <!-- Hiasan Khas Indonesia (Batik Kawung & Sulur Nusantara) di Bagian Bawah -->
+    <div class="id-ornament-wrap">
+      <svg class="id-ornament-svg" viewBox="0 0 360 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Hiasan Batik Kawung Nusantara">
+        <path d="M12 22 C45 10, 75 34, 108 22" stroke="#d97706" stroke-width="1.8" stroke-linecap="round" opacity="0.72"/>
+        <path d="M252 22 C285 10, 315 34, 348 22" stroke="#d97706" stroke-width="1.8" stroke-linecap="round" opacity="0.72"/>
+        <circle cx="12" cy="22" r="2.5" fill="#e11d48" opacity="0.75"/>
+        <circle cx="348" cy="22" r="2.5" fill="#e11d48" opacity="0.75"/>
+
+        <g transform="translate(136, 22)" opacity="0.82">
+          <ellipse cx="0" cy="-6" rx="3.2" ry="5.5" fill="#f59e0b"/>
+          <ellipse cx="0" cy="6" rx="3.2" ry="5.5" fill="#f59e0b"/>
+          <ellipse cx="-6" cy="0" rx="5.5" ry="3.2" fill="#f59e0b"/>
+          <ellipse cx="6" cy="0" rx="5.5" ry="3.2" fill="#f59e0b"/>
+          <circle cx="0" cy="0" r="2.2" fill="#fff"/>
+        </g>
+
+        <g transform="translate(180, 22)">
+          <ellipse cx="0" cy="-8.5" rx="4.4" ry="7.8" fill="#e11d48"/>
+          <ellipse cx="0" cy="8.5" rx="4.4" ry="7.8" fill="#e11d48"/>
+          <ellipse cx="-8.5" cy="0" rx="7.8" ry="4.4" fill="#e11d48"/>
+          <ellipse cx="8.5" cy="0" rx="7.8" ry="4.4" fill="#e11d48"/>
+          <circle cx="0" cy="-8.5" r="1.3" fill="#fde68a"/>
+          <circle cx="0" cy="8.5" r="1.3" fill="#fde68a"/>
+          <circle cx="-8.5" cy="0" r="1.3" fill="#fde68a"/>
+          <circle cx="8.5" cy="0" r="1.3" fill="#fde68a"/>
+          <circle cx="0" cy="0" r="3.4" fill="#f59e0b" stroke="#fff" stroke-width="1.2"/>
+        </g>
+
+        <g transform="translate(224, 22)" opacity="0.82">
+          <ellipse cx="0" cy="-6" rx="3.2" ry="5.5" fill="#f59e0b"/>
+          <ellipse cx="0" cy="6" rx="3.2" ry="5.5" fill="#f59e0b"/>
+          <ellipse cx="-6" cy="0" rx="5.5" ry="3.2" fill="#f59e0b"/>
+          <ellipse cx="6" cy="0" rx="5.5" ry="3.2" fill="#f59e0b"/>
+          <circle cx="0" cy="0" r="2.2" fill="#fff"/>
+        </g>
+      </svg>
+      <div class="footer-text">🇮🇩 Nusantara × Shanghai 🇨🇳 · Ketuk potongan kata Mandarin untuk dengar cara bacanya, atau bandingkan gaya sebelum kirim!</div>
+    </div>
+  </div>
+
+  <script>
+    const $ = id => document.getElementById(id);
+    const input = $('input');
+    let style = 'Santai', timer = null, seq = 0, baseTranslation = '', currentZh = false, lastSource = '', lastTranslated = '';
+
+    const styleMeta = {
+      Santai: { icon: '🧋', desc: 'Gaya ngobrol sehari-hari yang ringkas dan akrab, pas banget buat chat teman sebaya.' },
+      Hangat: { icon: '☀️', desc: 'Lebih lembut, ramah, dan penuh perhatian tanpa terkesan berlebihan.' },
+      Bercanda: { icon: '😹', desc: 'Lebih ceria, ekspresif, dan seru untuk bercanda bareng teman dekat.' },
+      Sopan: { icon: '🌿', desc: 'Lebih halus, tertata, dan menghargai lawan bicara saat ngobrol.' }
+    };
+
+    const isChinese = s => /[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]/.test(s);
+
+    function jelly(el) {
+      if (!el) return;
+      el.classList.remove('jelly-tap');
+      void el.offsetWidth;
+      el.classList.add('jelly-tap');
+    }
+
+    function setStatus(txt, color = '#c26d18') {
+      $('status').textContent = txt;
+      $('status').style.color = color;
+    }
+
+    function escapeHtml(s) {
+      return s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function updateDirectionUI(s) {
+      currentZh = isChinese(s);
+      $('dirBadge').textContent = currentZh ? '🇨🇳 Mandarin → 🇮🇩 Indonesia' : '🇮🇩 Indonesia → 🇨🇳 Mandarin';
+      $('outLabel').textContent = (currentZh ? 'HASIL INDONESIA · ' : 'HASIL MANDARIN · ') + style.toUpperCase();
+      $('backLabel').textContent = currentZh ? 'TEKS MANDARIN ASLI' : 'TEKS INDONESIA ASLI';
+    }
+
+    function applyChineseStyle(text, mode) {
+      let s = text;
+      const common = [[/您/g, '你'], [/请问/g, '想问一下'], [/麻烦您/g, '麻烦你'], [/您方便吗/g, '你方便吗']];
+      if (mode === 'Santai') {
+        common.forEach(([a, b]) => s = s.replace(a, b));
+        s = s.replace(/您好/g, '嗨').replace(/非常感谢/g, '太谢谢了').replace(/请稍等/g, '等一下哦').replace(/什么/g, '啥').replace(/这样/g, '这样子');
+        if (/吗[。！.!?？]*$/.test(s)) s = s.replace(/吗([。！.!?？]*)$/, '呀$1');
+        else if (/[。！.!?？]$/.test(s) && !/[啦嘛呀哈哦～]([。！.!?？])?$/.test(s)) s = s.replace(/([。！.!?？])$/, '啦$1');
+      } else if (mode === 'Hangat') {
+        s = s.replace(/你好吗/g, '你最近还好吗').replace(/谢谢/g, '谢谢你呀').replace(/好的/g, '好呀').replace(/没关系/g, '没关系呀').replace(/再见/g, '那我们回头聊呀').replace(/忙吗/g, '最近忙不忙呀');
+        if (/[。！.!?？]$/.test(s) && !/[呀呢啦哦～]([。！.!?？])?$/.test(s)) s = s.replace(/([。！.!?？])$/, '呀$1');
+      } else if (mode === 'Bercanda') {
+        s = s.replace(/你好吗/g, '最近咋样呀').replace(/谢谢/g, '谢啦谢啦').replace(/好的/g, '妥妥的').replace(/不知道/g, '我也一脸问号').replace(/真的吗/g, '真的假的').replace(/再见/g, '回头见啦').replace(/太好了/g, '绝了');
+        if (!/(哈哈|嘿嘿|～|啦)$/.test(s)) s = s.replace(/[。！.!?？]?$/, ' 哈哈～');
+      } else {
+        s = s.replace(/你/g, '您').replace(/嗨/g, '您好').replace(/谢谢你呀/g, '非常感谢您').replace(/谢谢/g, '感谢您').replace(/等一下哦/g, '请稍等').replace(/告诉我/g, '请您告知我').replace(/给我/g, '麻烦您给我').replace(/啥/g, '什么');
+        if (/吗([。！.!?？]*)$/.test(s)) s = s.replace(/吗([。！.!?？]*)$/, '可以吗$1');
+      }
+      return s;
+    }
+
+    function applyIndonesianStyle(text, mode) {
+      let s = text;
+      const swaps = {
+        Santai: [[/Apakah Anda/g, 'Kamu'], [/Terima kasih banyak/g, 'Makasih banyak'], [/Mohon/g, 'Tolong'], [/Saya ingin/g, 'Aku mau'], [/Bagaimana kabar Anda/g, 'Apa kabar'], [/Tidak/g, 'Nggak']],
+        Hangat: [[/Apa kabar/g, 'Apa kabar kamu'], [/Terima kasih/g, 'Terima kasih ya'], [/Tidak apa-apa/g, 'Nggak apa-apa kok'], [/Saya harap/g, 'Semoga'], [/Silakan/g, 'Yuk']],
+        Bercanda: [[/Apa kabar/g, 'Gimana kabarnya nih'], [/Terima kasih/g, 'Makasih banyak yaa'], [/Baik/g, 'Okeee'], [/Tidak tahu/g, 'Waduh, aku juga belum tahu'], [/Sampai jumpa/g, 'Sampai ketemu lagi ya']],
+        Sopan: [[/Kamu/g, 'Anda'], [/Aku/g, 'Saya'], [/Makasih/g, 'Terima kasih'], [/Nggak/g, 'Tidak'], [/Tolong/g, 'Mohon bantuannya untuk']]
+      };
+      (swaps[mode] || []).forEach(([a, b]) => s = s.replace(a, b));
+      return s;
+    }
+
+    function localize(base, zh, mode) {
+      return zh ? applyIndonesianStyle(base, mode) : applyChineseStyle(base, mode);
+    }
+
+    function explainStyle(mode, zh) {
+      const notes = {
+        Santai: zh ? 'Sapaan formal dilunakkan jadi lebih akrab, biar terdengar seperti chat santai bareng teman.' : 'Memakai kosakata kasual sehari-hari dan akhiran ringan seperti 啦 atau 呀 biar obrolan terasa santai.',
+        Hangat: zh ? 'Pilihan katanya dibuat lebih lembut dan ramah tanpa mengubah maksud utama pesanmu.' : 'Menambahkan nuansa lembut dan perhatian supaya teman bicaramu merasa nyaman.',
+        Bercanda: zh ? 'Nadanya dibuat lebih hidup dan ceria dengan ekspresi santai khas obrolan akrab.' : 'Diselipi ekspresi ceria seperti 哈哈 atau ～ supaya terasa lebih seru dan akrab.',
+        Sopan: zh ? 'Sapaan dan susunan kalimatnya dirapikan agar terdengar lebih halus dan menghargai.' : 'Menggunakan sapaan hormat seperti 您 serta susunan kalimat yang halus.'
+      };
+      return notes[mode];
+    }
+
+    function speakChinese(text) {
+      if (!text || !('speechSynthesis' in window)) {
+        setStatus('Suara pelafalan belum didukung di browser ini.', '#b45309');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'zh-CN';
+      u.rate = 0.92;
+      window.speechSynthesis.speak(u);
+      setStatus('🔊 Memutar pelafalan Mandarin…', '#7c63e6');
+    }
+
+    function buildWordChips(zhText) {
+      const box = $('wordChips');
+      box.innerHTML = '';
+      if (!zhText || !window.pinyinPro) return;
+      const segments = zhText.match(/[\u4e00-\u9fff]{1,3}/g) || [];
+      segments.slice(0, 12).forEach(seg => {
+        const py = window.pinyinPro.pinyin(seg, { toneType: 'symbol' });
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = 'chip';
+        chip.innerHTML = `<b>${escapeHtml(seg)}</b><span>${escapeHtml(py)}</span>`;
+        chip.onclick = () => speakChinese(seg);
+        box.appendChild(chip);
+      });
+    }
+
+    function cleanPinyinText(zhText) {
+      if (!zhText || !window.pinyinPro) return 'Pinyin menunggu koneksi.';
+      const raw = window.pinyinPro.pinyin(zhText, { toneType: 'symbol' });
+      return raw
+        .replace(/\s+([,，.。!！?？;；:：、])/g, '$1')
+        .replace(/\s{2,}/g, ' ')
+        .trim();
+    }
+
+    async function fetchBase(text, zh, signal) {
+      const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${zh ? 'zh-CN' : 'id'}&tl=${zh ? 'id' : 'zh-CN'}&dt=t&q=${encodeURIComponent(text)}`;
+      const r = await fetch(url, { signal });
+      if (!r.ok) throw Error('Layanan terjemahan sedang sibuk, coba sebentar lagi.');
+      const d = await r.json();
+      return (d[0] || []).map(x => x[0] || '').join('');
+    }
+
+    function render(base, zh, mode) {
+      const translated = localize(base, zh, mode);
+      $('output').textContent = translated || '—';
+      const chinese = zh ? lastSource : translated;
+      $('pinyin').textContent = cleanPinyinText(chinese);
+      buildWordChips(chinese);
+      $('back').textContent = lastSource;
+      $('note').textContent = explainStyle(mode, zh);
+      $('outLabel').textContent = (zh ? 'HASIL INDONESIA · ' : 'HASIL MANDARIN · ') + mode.toUpperCase();
+      lastTranslated = translated;
+      jelly($('outputCard'));
+    }
+
+    async function translate() {
+      const text = input.value.trim();
+      if (!text) { resetOutput(); return; }
+      const id = ++seq, zh = isChinese(text);
+      lastSource = text;
+      updateDirectionUI(text);
+      setStatus('🐾 Sedang merangkai terjemahan gaya ' + style + '…', '#c8377c');
+      try {
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), 15000);
+        const base = await fetchBase(text, zh, controller.signal);
+        clearTimeout(timeout);
+        if (id !== seq) return;
+        baseTranslation = base;
+        render(baseTranslation, zh, style);
+        setStatus('Sudah siap · Gaya ' + style + ' ✨', '#0d9488');
+        addHistory(text, lastTranslated, style);
+      } catch (e) {
+        if (id !== seq) return;
+        setStatus(e.name === 'AbortError' ? 'Waktu tunggu habis, coba ketik ulang ya.' : e.message + ' Cek koneksi internetmu.', '#b45309');
+      }
+    }
+
+    function resetOutput() {
+      seq++;
+      baseTranslation = '';
+      lastSource = '';
+      lastTranslated = '';
+      $('output').textContent = $('pinyin').textContent = $('back').textContent = '—';
+      $('wordChips').innerHTML = '';
+      $('note').textContent = 'Pilihan kata dan nuansa obrolan akan dijelaskan di sini begitu kamu mengetik.';
+      setStatus('Pilih gaya bicara dan ketik pesanmu di atas.');
+      $('compareBox').classList.remove('show');
+    }
+
+    function selectStyle(mode) {
+      style = mode;
+      document.querySelectorAll('.pill').forEach(b => b.classList.toggle('active', b.dataset.style === mode));
+      $('styleDesc').textContent = styleMeta[mode].icon + ' ' + styleMeta[mode].desc;
+      $('cnBadgeText').textContent = '上海风情 · ' + mode;
+      $('outLabel').textContent = (currentZh ? 'HASIL INDONESIA · ' : 'HASIL MANDARIN · ') + mode.toUpperCase();
+      if (baseTranslation) render(baseTranslation, currentZh, mode);
+      if ($('compareBox').classList.contains('show')) showCompare();
+    }
+
+    function showCompare() {
+      if (!baseTranslation) return setStatus('Ketik pesan dulu supaya keempat gayanya bisa dibandingkan.', '#b45309');
+      const box = $('compareBox');
+      box.innerHTML = '';
+      ['Santai', 'Hangat', 'Bercanda', 'Sopan'].forEach(m => {
+        const val = localize(baseTranslation, currentZh, m);
+        const div = document.createElement('div');
+        div.className = 'compare-item';
+        div.innerHTML = `<b>${styleMeta[m].icon} ${m.toUpperCase()} ${m === style ? '· DIPILIH' : ''}</b><p>${escapeHtml(val)}</p><small>Ketuk untuk memakai gaya ini</small>`;
+        div.onclick = () => selectStyle(m);
+        box.appendChild(div);
+      });
+      box.classList.add('show');
+      jelly($('outputCard'));
+    }
+
+    input.addEventListener('input', () => {
+      clearTimeout(timer);
+      if (!input.value.trim()) { resetOutput(); return; }
+      updateDirectionUI(input.value);
+      setStatus('⌛ Menunggu kamu selesai mengetik…', '#5e5a72');
+      timer = setTimeout(translate, 850);
+    });
+
+    document.querySelectorAll('.pill').forEach(b => b.addEventListener('click', () => selectStyle(b.dataset.style)));
+    document.querySelectorAll('.quick-row button').forEach(b => b.addEventListener('click', () => {
+      input.value = b.dataset.text;
+      jelly($('inputCard'));
+      translate();
+    }));
+
+    $('compareBtn').onclick = () => {
+      if ($('compareBox').classList.contains('show')) $('compareBox').classList.remove('show');
+      else showCompare();
+    };
+    $('clearBtn').onclick = () => { clearTimeout(timer); input.value = ''; jelly($('inputCard')); resetOutput(); };
+    $('pasteBtn').onclick = async () => {
+      try {
+        input.value = await navigator.clipboard.readText();
+        jelly($('inputCard'));
+        translate();
+      } catch (e) {
+        setStatus('Tekan lama pada kotak ketik lalu pilih Tempel.');
+      }
+    };
+    $('copyBtn').onclick = async () => {
+      if (!lastTranslated) return;
+      try {
+        await navigator.clipboard.writeText(lastTranslated);
+        $('copyBtn').textContent = 'Tersalin ✨';
+        setTimeout(() => $('copyBtn').textContent = 'Salin', 1300);
+      } catch (e) {
+        setStatus('Salin manual dari kotak hasil ya.');
+      }
+    };
+    $('copyPyBtn').onclick = async () => {
+      const py = $('pinyin').textContent;
+      if (!py || py === '—') return;
+      try {
+        await navigator.clipboard.writeText(py);
+        $('copyPyBtn').textContent = 'Tersalin!';
+        setTimeout(() => $('copyPyBtn').textContent = 'Salin Pinyin', 1300);
+      } catch (e) {}
+    };
+    $('swapBtn').onclick = () => { if (lastTranslated) { input.value = lastTranslated; jelly($('inputCard')); translate(); } };
+    $('speakBtn').onclick = () => { const zh = currentZh ? lastSource : lastTranslated; if (zh) speakChinese(zh); };
+
+    $('cnBadge').onclick = () => {
+      jelly($('cnBadge'));
+      setStatus('🏮 Nuansa Shanghai aktif — pilih gaya bicara yang paling cocok dengan lawan chatmu!', '#b83256');
+    };
+
+    const catLines = ['Meow~ 🐾', 'Nǐ hǎo! 💙', 'Keren! ✨', 'Purr~ 🧋', 'Semangat! 🌸'];
+    $('cat').onclick = () => {
+      const bubble = $('catBubble');
+      bubble.textContent = catLines[Math.floor(Math.random() * catLines.length)];
+      bubble.classList.add('show');
+      clearTimeout(bubble._t);
+      bubble._t = setTimeout(() => bubble.classList.remove('show'), 1800);
+      jelly($('inputCard'));
+      jelly($('outputCard'));
+      setStatus('Meow~ Ketuk potongan kata Mandarin untuk mendengar cara bacanya!', '#c8377c');
+    };
+
+    let history = [];
+    function addHistory(src, out, mode) {
+      if (!out) return;
+      history.unshift({ src, out, mode });
+      history = history.slice(0, 8);
+      drawHistory();
+    }
+    function drawHistory() {
+      const box = $('historyList');
+      if (!history.length) {
+        box.innerHTML = '<small style="color:var(--text-muted);">Belum ada obrolan yang tersimpan.</small>';
+        return;
+      }
+      box.innerHTML = '';
+      history.forEach(h => {
+        const row = document.createElement('div');
+        row.className = 'history-item';
+        const txt = document.createElement('span');
+        txt.textContent = h.src + ' → ' + h.out;
+        const btn = document.createElement('button');
+        btn.textContent = h.mode;
+        btn.onclick = () => { input.value = h.src; selectStyle(h.mode); translate(); };
+        row.append(txt, btn);
+        box.appendChild(row);
+      });
+    }
+    $('historyBtn').onclick = () => $('historyPanel').classList.toggle('open');
+    $('clearHistory').onclick = () => { history = []; drawHistory(); };
+  </script>
+</body>
+  </html>
